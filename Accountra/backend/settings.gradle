@@ -1,0 +1,5 @@
+rootProject.name = 'bkashAml'
+
+include 'bkashAppBackend'
+include 'bkashWebBackend'
+include 'oauthResourceServer'

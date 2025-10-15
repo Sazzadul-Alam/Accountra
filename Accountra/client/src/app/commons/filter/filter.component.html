@@ -1,0 +1,43 @@
+<div class="ml-2 filter-dropdown d-flex align-items-center">
+    <button mat-icon-button class="mat-elevation-z1 icon-sm" [matBadgeHidden]="appliedFilters == 0" [matBadge]="appliedFilters" matBadgeColor="accent" [matMenuTriggerFor]="filterMenu">
+        <mat-icon>filter_alt</mat-icon>
+    </button>
+    <div *ngIf="totalData" style="color: dimgrey">&nbsp;{{totalData}}&nbsp;Items</div>
+    <mat-menu #filterMenu="matMenu">
+        <ng-container *matMenuContent>
+            <div (click)="$event.stopPropagation()"  class="d-flex flex-column p-3" style="min-width: 400px !important; min-height: 200px">
+                <div class="pb-4" style="color: var(--accent); font-size: large; ">Filter</div>
+
+                <div class="d-flex justify-content-between align-items-center" style="gap: 15px" >
+                    <mat-form-field appearance="outline">
+                        <mat-select [(ngModel)]="relationType" placeholder="Relation Type" >
+                            <mat-option [value]="col" *ngFor="let col of ['AND', 'OR']">{{ col }}</mat-option>
+                        </mat-select >
+                    </mat-form-field>
+                    <button mat-stroked-button color="primary" (click)="filters.push({})">+ New Rule</button>
+                </div>
+                <div class="d-flex justify-content-between align-items-center" style="gap: 15px" *ngFor="let filter of filters">
+                    <mat-form-field appearance="outline">
+                        <mat-select [(ngModel)]="filter.key" placeholder="Where" >
+                            <mat-option [value]="col.value" *ngFor="let col of tableDetails">{{ col.name }}</mat-option>
+                        </mat-select >
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-select [(ngModel)]="filter.compare" placeholder="Condition" [disabled]="!filter.key">
+                            <mat-option [value]="col.value" *ngFor="let col of [{ name:'Is', value:'=' }, { name:'Is Not', value:'!=' }]">{{ col.name }}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <input matInput [(ngModel)]="filter.value" placeholder="Value" [readonly]="!filter.key || !filter.compare">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="d-flex justify-content-end pb-3 pr-3" >
+                <div class="flex-grow-1" (click)="$event.stopImmediatePropagation()"></div>
+
+                <button mat-stroked-button color="warn" class="mr-3 " (click)="clearFilter();">Clear Filter</button>
+                <button mat-flat-button color="accent" (click)="submit();">Apply Filter</button>
+            </div>
+        </ng-container>
+    </mat-menu>
+</div>

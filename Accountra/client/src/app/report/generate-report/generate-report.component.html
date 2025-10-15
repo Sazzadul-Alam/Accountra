@@ -1,0 +1,36 @@
+<app-header title="Report" [breadCrumbs]="[{ name:'Generate Report' }]"></app-header>
+
+<div class="w-100 h-100 overflow-auto">
+    <div class="p-2 mt-4 d-flex flex-column w-100 card mat-elevation-z1">
+        <div class="d-flex w-100 gap-4 flex-wrap">
+            <mat-form-field appearance="outline">
+                <mat-label>Date Range</mat-label>
+                <mat-date-range-input [rangePicker]="picker">
+                    <input matStartDate placeholder="Start date" [(ngModel)]="startDate">
+                    <input matEndDate placeholder="End date" [(ngModel)]="endDate">
+                </mat-date-range-input>
+                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-date-range-picker #picker></mat-date-range-picker>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Report Type</mat-label>
+                <mat-select [(ngModel)]="selectedItemType" placeholder="Select Report Type">
+                    <mat-option value="revenueReport">Revenue Report</mat-option>
+                    <mat-option value="expenseReport">Expense Report</mat-option>
+                    <mat-option value="VATCollectionReport">VAT Collection Report</mat-option>
+                    <mat-option value="TargetReport">Target vs Achievement Report</mat-option>
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline" *ngIf="selectedItemType">
+                <mat-label>Name</mat-label>
+                <mat-select [(ngModel)]="selectedItem" [disabled]="!selectedItemType">
+                    <mat-option [value]="item.id" *ngFor="let item of getItemList()">{{item.name}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="d-flex pt-2 pb-2 justify-content-end">
+            <button mat-flat-button color="accent" (click)="report()">Generate Report</button>
+        </div>
+    </div>
+</div>

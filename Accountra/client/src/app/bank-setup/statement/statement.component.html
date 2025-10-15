@@ -1,0 +1,83 @@
+<app-header title="Bank Statement" [breadCrumbs]="[ {name:'Bank'} ]"></app-header>
+<!--<app-table  source="statement" [tableDetails]="headers" (onClick)="openModal($event)"></app-table>-->
+<section class="p-2 h-100 position-relative w-100">
+    <div class="d-flex align-items-center">
+        <app-filter [filters]="filters" (reload)="filters= $event;getList(true)" [totalData]="totalData" [tableDetails]="tableDetails"></app-filter>
+
+        <div class="menu-btn" style="width: fit-content"  [ngClass]="{ 'selected':!!currentBank.id }" [matMenuTriggerFor]="bankMenu">
+            {{currentBank.name || 'Select Bank'}}
+            <mat-menu #bankMenu>
+                <div class="menu-item" *ngFor="let bank of banks" (click)="onBankSelect(bank)" [ngClass]="{ 'selected':bank.id == currentBank.id }">{{bank.name}}</div>
+            </mat-menu>
+        </div>
+        <div class="flex-grow-1"></div>
+
+
+        <div class="d-flex justify-content-end">
+            <div class="input-group search-box-container col-sm-8" style="height: 30px; width:150px">
+                <input type="text" style="width: 185%" [(ngModel)]="searchParam" (keydown.enter)="getList(true)"
+                       class="form-control table-search bg-color" placeholder="Search Here">
+                <i (click)="getList(true)" class="search-box-container-i cursor-enabled"></i>
+            </div>
+            <div class="ml-2 file-input-container download" >
+                <button mat-icon-button class="mat-elevation-z1 icon-sm"
+                        (click)="fileInput.click()"
+                        matTooltip="Upload Excel">
+                    <mat-icon fontSet="material-symbols-outlined">publish</mat-icon>
+                </button>
+                <input #fileInput type="file" (change)="onFileSelected($event, fileInput)" style="display:none" />
+            </div>
+
+            <div>
+                <button mat-icon-button class="mat-elevation-z1 icon-sm"
+                        (click)="generateExcel($event)" matTooltip="Download Table">
+                    <mat-icon fontSet="material-symbols-outlined">download </mat-icon>
+                </button>
+            </div>
+
+            <div>
+                <button mat-icon-button class="mat-elevation-z1 icon-sm"
+                        (click)="downloadTemplate()"
+                        matTooltip="Download Template"  >
+                    <mat-icon fontSet="material-symbols-outlined">description</mat-icon>
+                </button>
+            </div>
+
+
+
+        </div>
+    </div>
+    <div id="collapse1" class="panel-collapse list-group table-container">
+        <div class="m_datatable m-datatable m-datatable--default m-datatable--loaded w-100">
+            <table class="box-padding full-width table-fixed table-shade">
+                <thead>
+                <tr class="card-color-odd tr-header">
+                    <th class="pl-3">Sl</th>
+                    <ng-container *ngFor="let header of tableDetails">
+                        <th *ngIf="header.isShown">{{ header.name }}</th>
+                    </ng-container>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let data of list; let i = index"
+                    [ngClass]="i % 2 == 0 ? 'card-color-even' : 'card-color-odd'" class="tr-height cursor-pointer">
+                    <td class="pl-3" style="width: 15ch !important;">
+                        <mat-label>{{ i + 1 }}</mat-label>
+                        </td>
+
+                    <ng-container *ngFor="let header of tableDetails">
+                        <td *ngIf="header.isShown" class="text-truncate pr-4" style="max-width: 20ch" [matTooltip]="data[header.value]">
+                            <span  [ngClass]="{'clickable':header.isClickable}"
+                                   (click)="header.isClickable && clickPerformed(header.value, data)">
+                                {{ data[header.value] }}
+                            </span>
+                        </td>
+                    </ng-container>
+                </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</section>

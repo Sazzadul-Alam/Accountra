@@ -1,0 +1,113 @@
+@use '@angular/material' as mat;
+
+//@font-face {
+//  font-family: Poppins;
+//  src: url(assets/Montserrat-VariableFont_wght.ttf) format("opentype");
+//}
+
+// Color Codes:
+//Primary: #83b379;
+//Accent: #227e50;
+
+$primary: (
+        50 : #f0f6ef,
+        100 : #dae8d7,
+        200 : #c1d9bc,
+        300 : #a8caa1,
+        400 : #96be8d,
+        500 : #83b379,
+        600 : #7bac71,
+        700 : #70a366,
+        800 : #669a5c,
+        900 : #538b49,
+        A100 : #ebffe7,
+        A200 : #bfffb4,
+        A400 : #94ff81,
+        A700 : #7eff68,
+        contrast: (
+                50 : #000000,
+                100 : #000000,
+                200 : #000000,
+                300 : #000000,
+                400 : #ffffff,
+                500 : #ffffff,
+                600 : #ffffff,
+                700 : #ffffff,
+                800 : #ffffff,
+                900 : #ffffff,
+                A100 : #000000,
+                A200 : #000000,
+                A400 : #000000,
+                A700 : #000000,
+        )
+);
+
+$accent:  (
+        50 : #e4f0ea,
+        100 : #bdd8cb,
+        200 : #91bfa8,
+        300 : #64a585,
+        400 : #43916a,
+        500 : #227e50,
+        600 : #1e7649,
+        700 : #196b40,
+        800 : #146137,
+        900 : #0c4e27,
+        A100 : #85ffb1,
+        A200 : #52ff90,
+        A400 : #1fff70,
+        A700 : #05ff60,
+        contrast: (
+                50 : #000000,
+                100 : #000000,
+                200 : #000000,
+                300 : #000000,
+                400 : #ffffff,
+                500 : #ffffff,
+                600 : #ffffff,
+                700 : #ffffff,
+                800 : #ffffff,
+                900 : #ffffff,
+                A100 : #000000,
+                A200 : #000000,
+                A400 : #000000,
+                A700 : #000000,
+        )
+);
+
+
+$primary: mat.define-palette($primary);
+$accent: mat.define-palette($accent);
+$warn: mat.define-palette(mat.$red-palette);
+
+$typography: mat.define-typography-config(
+  $font-family:   Poppins,
+);
+
+$theme: mat.define-light-theme(
+    (
+      color: (
+        primary: $primary,
+        accent: $accent,
+        warn: $warn,
+      ),
+      typography: $typography,
+    )
+);
+@include mat.all-component-themes($theme);
+@include mat.core($typography);
+$dark-theme: mat.define-dark-theme(
+    (
+            color: (
+                    primary: $primary,
+                    accent: $accent,
+                    warn: $warn,
+            ),
+            typography: $typography,
+    )
+);
+
+.dark-theme{
+  @include mat.all-component-themes($dark-theme);
+  @include mat.core($typography);
+}

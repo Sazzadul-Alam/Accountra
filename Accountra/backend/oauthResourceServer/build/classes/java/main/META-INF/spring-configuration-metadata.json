@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "name": "resource-server",
+      "type": "com.datasoft.mfs.oauth2resourceserver.properties.ResourceServerProperties",
+      "sourceType": "com.datasoft.mfs.oauth2resourceserver.properties.ResourceServerProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "resource-server.check-token-endpoint",
+      "type": "java.lang.String",
+      "sourceType": "com.datasoft.mfs.oauth2resourceserver.properties.ResourceServerProperties"
+    },
+    {
+      "name": "resource-server.client-id",
+      "type": "java.lang.String",
+      "sourceType": "com.datasoft.mfs.oauth2resourceserver.properties.ResourceServerProperties"
+    },
+    {
+      "name": "resource-server.client-secret",
+      "type": "java.lang.String",
+      "sourceType": "com.datasoft.mfs.oauth2resourceserver.properties.ResourceServerProperties"
+    },
+    {
+      "name": "resource-server.message",
+      "type": "java.lang.String",
+      "sourceType": "com.datasoft.mfs.oauth2resourceserver.properties.ResourceServerProperties"
+    },
+    {
+      "name": "resource-server.resource-id",
+      "type": "java.lang.String",
+      "sourceType": "com.datasoft.mfs.oauth2resourceserver.properties.ResourceServerProperties"
+    }
+  ],
+  "hints": []
+}

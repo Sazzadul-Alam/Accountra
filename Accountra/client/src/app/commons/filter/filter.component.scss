@@ -1,0 +1,12 @@
+.filter-list{
+  height: 200px;
+  overflow: auto;
+}
+.filter-name{
+  padding: 5px;
+  border-radius: 5px;
+}
+.filter-name:hover{
+  background-color: var(--primary);
+  color: white;
+}

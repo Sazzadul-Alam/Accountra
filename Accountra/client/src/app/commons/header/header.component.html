@@ -1,0 +1,13 @@
+<div class="d-flex justify-content-between align-items-center p-2">
+    <div class="font-bold" style="font-size: large;color: var(--accent)">{{title}}</div>
+    <div class="d-flex align-items-center" >
+        <a class="home-font-color font-bold" routerLink="/">Home</a>
+        <ng-container *ngFor="let crumb of breadCrumbs">
+            <div class=" font-bold " style="pointer-events: none">&nbsp;>&nbsp;</div>
+            <a *ngIf="crumb.link" class="home-font-color font-bold" routerLink="/">{{crumb.name}}</a>
+            <a *ngIf="!crumb.link" class="font-bold" style="color: var(--primary); pointer-events: none">{{crumb.name}}</a>
+        </ng-container>
+        <div class=" font-bold " style="pointer-events: none">&nbsp;>&nbsp;</div>
+        <a class="home-font-color font-bold" >{{title}}</a>
+    </div>
+</div>

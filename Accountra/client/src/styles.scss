@@ -1,0 +1,58 @@
+@use '@angular/material' as mat;
+@import './theme';
+html, body {
+  height: 100%;
+}
+
+.body {
+  overflow: hidden;
+}
+@font-face {
+  font-family: "Mulish";
+  src: local("Mulish"), url(./assets/fonts/mulish-v11-latin-regular.woff) format("woff");
+}
+
+
+* {
+  font-family: var(--tpFontFamily);
+}
+
+
+:root {
+  --tpFontFamily: 'Mulish', sans-serif, "Font Awesome 5 Free" !important;
+  --font: Mulish;
+  --font-normal: medium;
+  --font-bold: bold;
+  --font-normal-size: 11px;
+  --font-bold-size: 10px;
+  --primary: #83b379;
+  --accent: #227e50;
+  --warn: 'red';
+  --background: #f7f7f7;
+  --foreground: white;
+  --border: rgba(220, 223, 228, 0.42);
+  --highlight: #ffad9a;
+}
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.icon-sm{
+  color: var(--primary);
+  background-color: var(--foreground);
+  scale: 0.7;
+}
+
+.back-title{
+  color: var(--accent) !important;
+  font-weight: bold !important;
+  font-size: x-large;
+}
+
+.mat-menu-panel{
+  max-width: 100% !important;
+}
+.gap-2 {
+  gap: 0.5rem !important;
+}
+.gap-4 {
+  gap: 1rem !important;
+}

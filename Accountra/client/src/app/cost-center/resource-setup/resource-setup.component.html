@@ -1,0 +1,36 @@
+<app-header title="Resource Setup" [breadCrumbs]="[ {name:'Cost Center'} ]"></app-header>
+<app-table  *ngIf="!needToRefresh" source="resource" [tableDetails]="headers" (onClick)="clickPerformed( $event, editModal)"></app-table>
+
+<ng-template #editModal>
+    <div mat-dialog-content>
+        <div class="d-flex justify-content-between pb-2">
+            <div style="font-size: large; font-weight: 500">Product/Project Setup</div>
+            <mat-icon [mat-dialog-close]="false" class="cursor-pointer">clear</mat-icon>
+        </div>
+
+        <div class="d-flex justify-content-between p-2 gap-4" *ngIf="details">
+
+            <mat-form-field appearance="outline">
+                <mat-label>	SBU Name</mat-label>
+                <input matInput [(ngModel)]="details['sbu_name']" >
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Product Name</mat-label>
+                <input matInput [(ngModel)]="details['product_name']" >
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Current Resource</mat-label>
+                <input matInput [(ngModel)]="details['current_resource']" >
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Salary</mat-label>
+                <input matInput [(ngModel)]="details['salary']" >
+            </mat-form-field>
+        </div>
+    </div>
+
+    <mat-dialog-actions align="end">
+        <button mat-stroked-button color="primary" [mat-dialog-close]="false">Cancel</button>
+        <button mat-flat-button color="accent" [mat-dialog-close]="true">Save</button>
+    </mat-dialog-actions>
+</ng-template>

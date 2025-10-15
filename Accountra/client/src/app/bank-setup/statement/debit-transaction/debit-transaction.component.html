@@ -1,0 +1,61 @@
+<ng-container matDialogContent>
+    <div style="width: 60vw;  height: 80vh; overflow-y: hidden">
+        <div class="d-flex justify-content-between pb-2">
+            <div style="font-weight: bold; font-size: x-large; color: var(--accent)">
+                BDT&nbsp;{{ totalAmount }}
+            </div>
+            <button mat-flat-button color="primary" class="text-white" (click)="debitTransactionDetails.push({})">+ Add</button>
+        </div>
+        <ng-container *ngIf="debitTransactionDetails.length else pleaseAdd">
+            <div class="w-100 h-100 overflow-auto">
+                <div class="d-flex pl-2 pr-2 mb-2 pt-2 gap-2 flex-wrap w-100" style="border: 1px solid var(--accent); border-radius: 5px;" *ngFor="let detail of debitTransactionDetails">
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>SBU Name</mat-label>
+                        <mat-select [(ngModel)]="detail.sbu_id">
+                            <mat-option [value]="item.id" *ngFor="let item of sbuList">{{item.name}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Sub SBU</mat-label>
+                        <mat-select [(ngModel)]="detail.product_id">
+                            <mat-option [value]="item.id" *ngFor="let item of products">{{item.name}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Expense Type</mat-label>
+                        <input matInput  [(ngModel)]="detail.expense_type">
+                    </mat-form-field>
+
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Expenses Head</mat-label>
+                        <mat-select [(ngModel)]="detail.head_id">
+                            <mat-option [value]="item.id" *ngFor="let item of heads">{{item.name}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Description</mat-label>
+                        <input matInput  [(ngModel)]="detail.description">
+                    </mat-form-field>
+
+                </div>
+            </div>
+
+        </ng-container>
+        <ng-template #pleaseAdd>
+            <div class="w-100 h-100 d-flex justify-content-center align-items-center">
+                <div class="m-5" style="border-radius: 5px; border: 1px dashed gainsboro; padding: 25%; font-size: x-large; font-weight: bold; color: var(--primary)">
+                    Please Add Transaction Breakdown
+                </div>
+            </div>
+        </ng-template>
+
+    </div>
+
+</ng-container>
+<mat-dialog-actions align="end">
+    <button mat-stroked-button color="primary" (click)="close()">Close</button>
+
+    <button mat-flat-button color="accent" (click)="saveDebitTransactions()">Save</button>
+</mat-dialog-actions>

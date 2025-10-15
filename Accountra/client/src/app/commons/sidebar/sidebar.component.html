@@ -1,0 +1,185 @@
+<div class="d-flex flex-column h-100 position-fixed">
+    <!-- Brand Logo -->
+    <div style="width: 50px;padding-left: 5px;" class="h-100">
+        <div class="d-flex flex-column justify-content-between" style="min-height:100vh;">
+            <div class="brand-link pl-0 mt-1" (click)="toggleSidebar()" >
+                <img style="width: 30px; height: 30px" src="../../../assets/svg/logo-small.svg" alt="logo" />
+            </div>
+            <div class="d-flex flex-column justify-content-around align-items-center " style="gap: 1rem">
+                <mat-icon class="cursor-disabled" fontSet="material-symbols-outlined"  >notifications</mat-icon>
+<!--                <mat-icon [matMenuTriggerFor]="notifications">notifications</mat-icon>-->
+<!--                <mat-menu #notifications="matMenu">-->
+<!--                    <div mat-menu-item>{{ 'action'  }}</div>-->
+<!--                    <div mat-menu-item>{{ 'sidebar.anotherAction' }}</div>-->
+<!--                    <div mat-menu-item>{{ 'sidebar.somethingElseHere'  }}</div>-->
+<!--                </mat-menu>-->
+<!--                <mat-icon [matMenuTriggerFor]="language">translate</mat-icon>-->
+<!--                <mat-menu #language="matMenu">-->
+<!--                    <div mat-menu-item>English</div>-->
+<!--                    <div mat-menu-item>日本語</div>-->
+<!--                </mat-menu>-->
+
+                <mat-icon class="cursor-pointer" fontSet="material-symbols-outlined" matTooltip="Reset Password" (click)="resetPassword()">settings</mat-icon>
+                <mat-icon class="cursor-pointer"  fontSet="material-symbols-outlined" matTooltip="Logout" (click)="logout()">logout</mat-icon>
+                <img matRipple [matMenuTriggerFor]="profileMenu" [src]="userImage || '../../../assets/svg/default-user.svg'" class="mb-3" style="width: 30px" alt=""/>
+                <mat-menu #profileMenu="matMenu">
+                    <div *matMenuContent style="width: 200px;">
+<!--                        <div class="user-roles mb-5">-->
+<!--                            <p class="d-block mb-0 mt-4 pb-0 text-center text-muted text-sm" [matMenuTriggerFor]="menu">Logged In As  <mat-icon [matMenuTriggerFor]="menu">expand_more</mat-icon></p>-->
+<!--                            <mat-menu #menu="matMenu">-->
+<!--                                <button mat-menu-item>Option 1</button>-->
+<!--                            </mat-menu>-->
+<!--                        </div>-->
+
+                        <div class="d-flex flex-column justify-content-center align-items-center pt-4 pb-4">
+                            <div class="image user-panel-avatar img-thumbnail p-0" >
+                                <img [src]="userImage || '../../../assets/svg/default-user.svg'" class=" img-thumbnail" alt=""/>
+                            </div>
+                            <strong class="d-block">{{ user.userName }}</strong>
+                            <small class="d-block text-muted">{{ user.email }}</small>
+                            <button mat-raised-button color="primary" (click)="logout()"
+                                    class="mt-2 cursor-enabled"> Logout </button>
+                        </div>
+                    </div>
+                </mat-menu>
+        </div>
+        </div>
+    </div>
+
+
+    <aside class="main-sidebar bg-white elevation-3" style="overflow: hidden; left: 50px">
+        <div class="d-flex" style="height: 100vh">
+            <div class="w-100">
+                <!--       Sidebar -->
+                <div class="sidebar">
+
+
+                    <nav class="mt-2" style=" height: calc(100vh - 6rem);overflow-y: auto;">
+                        <div class="primary font-bold" style="font-size: 1.8rem;padding: 10px;color: var(--primary);" routerLink="/">
+                            Ledger<span style="color: var(--accent)">Logic</span>
+                        </div>
+                        <ul class="nav nav-pills pr-1 mt-3 nav-sidebar flex-column">
+                            <ng-container *ngFor="let superTask of superTasks; let i = index">
+
+
+                                <li class="nav-item" [ngClass]="active[i] ? 'menu-open' : ''">
+                                    <a
+                                            class="nav-link right-pill"
+                                            (click)="$event.preventDefault(); active[i] = !active[i]"
+                                            [ngClass]="active[i] ? 'active' : ''"
+                                    >
+
+                                        <p style="white-space: nowrap" class="pe-none pl-2">
+                                            {{ (superTask.name)  }}&nbsp;
+                                            <i class="right fas fa-angle-right"></i>
+                                        </p>
+                                    </a>
+                                    <ul class="nav nav-treeview">
+                                        <li
+                                                class="nav-item sided"
+                                                *ngFor="let subTask of superTask.subTasks"
+                                                routerLinkActive="active"
+                                        >
+                                            <a [routerLink]="subTask.url" class="nav-link ">
+                                                <p class="subtask text-left">
+                                                    {{ ( subTask.name)  }}
+                                                </p>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+
+                            </ng-container>
+                        </ul>
+                    </nav>
+
+                </div>
+
+            </div>
+        </div>
+    </aside>
+
+
+
+
+
+
+    <div
+            class="modal"
+            id="resetpassword"
+            tabindex="-1"
+            role="dialog"
+            aria-hidden="true"
+            data-keyboard="false" data-backdrop="static"
+    >
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+
+
+                <div class="modal-header align-items-center">
+                    <div>
+                        Reset Password
+                    </div>
+                    <button
+                            type="button"
+                            class="modal-close-icon"
+                            data-dismiss="modal"
+                            aria-label="Close"
+                    >
+                    </button>
+
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal " id="logout" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+
+                <div class="modal-header align-items-center">
+                    <div>
+                        Logout
+                    </div>
+                    <button
+                            type="button"
+                            class="modal-close-icon"
+                            data-dismiss="modal"
+                            aria-label="Close"
+                    >
+                    </button>
+                </div>
+
+                <div class="modal-body text-center">
+                    <p
+                            style="font-weight: 600;"
+                            class="d-inline"
+                    >
+                        {{ 'sidebar.sideBarMsgLogoutAccount' }}?
+                    </p>
+                </div>
+
+
+                <div class="modal-footer row justify-content-center">
+                    <button
+                            type="button"
+                            class="btn cancel-button"
+                            data-dismiss="modal"
+                    >
+                        {{ 'cancel'  }}
+                    </button>
+                    <button
+                            (click)="logout()"
+                            type="button"
+                            class="btn submit-button"
+                            data-dismiss="modal"
+                    >
+                        {{ 'yes'  }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
